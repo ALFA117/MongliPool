@@ -1,62 +1,118 @@
+<div align="center">
+
+<img src="frontend/public/logo.svg" alt="MongliPool logo" width="110" />
+
 # MongliPool
 
-**ZK Privacy Pool on Stellar — with built-in regulatory compliance.**
+### Your money, your secret: a ZK privacy pool on Stellar with built-in regulatory compliance.
 
-[![Stellar Hacks: ZK](https://img.shields.io/badge/Hackathon-Stellar%20Hacks%3A%20ZK-05D5A1)](https://dorahacks.io/hackathon/stellar-hacks-zk)
-[![Live Demo](https://img.shields.io/badge/Demo-mongli--pool.vercel.app-0066FF)](https://mongli-pool.vercel.app)
-[![Video Demo](https://img.shields.io/badge/Video-YouTube-red)](https://youtu.be/Me4MJGTcKgA)
-[![Testnet](https://img.shields.io/badge/Network-Stellar%20Testnet-00F5D4)](https://stellar.expert/explorer/testnet/contract/CAPKM3CCICBB3FMTUWX6KQFG5NF3D4XOF2MAV7PKTRI4HMQSJ2H4YFI7)
-[![Tests](https://img.shields.io/badge/Tests-18%2F18%20passing-05D5A1)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-gray)](LICENSE)
+[![Live demo](https://img.shields.io/badge/Live_demo-mongli--pool.vercel.app-05D5A1?style=for-the-badge&logo=vercel&logoColor=white)](https://mongli-pool.vercel.app)
+[![Video](https://img.shields.io/badge/Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Me4MJGTcKgA)
+[![Pitch deck](https://img.shields.io/badge/Pitch_deck-10_slides-0066FF?style=for-the-badge)](https://presentacionde-monglipool.vercel.app)
+[![Stellar Hacks: ZK](https://img.shields.io/badge/Stellar_Hacks-ZK_2025-111?style=for-the-badge)](https://dorahacks.io/hackathon/stellar-hacks-zk)
+
+![Stellar Testnet](https://img.shields.io/badge/Stellar-Testnet-7D00FF?logo=stellar&logoColor=white)
+![Soroban](https://img.shields.io/badge/Soroban-Rust-000000?logo=rust&logoColor=white)
+![Circom](https://img.shields.io/badge/Circom-Groth16_%2F_BN254-1e1e1e)
+![snarkjs](https://img.shields.io/badge/snarkjs-WASM-444)
+![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tests](https://img.shields.io/badge/contract_tests-18%2F18-05D5A1)
+![License](https://img.shields.io/badge/License-MIT-555)
+
+<br/>
+
+<img src="docs/img/hero.jpg" alt="MongliPool on a laptop and a phone: 'Your money, your secret' hero with the deposit-to-exit flow illustration" width="100%" />
+
+**[▶ Try the app](https://mongli-pool.vercel.app)** · **[Guided demo (no wallet)](https://mongli-pool.vercel.app)** · **[Pitch deck](https://presentacionde-monglipool.vercel.app)** · **[How it works](#-how-it-works)** · **[Contracts](#-contracts-stellar-testnet)**
+
+</div>
 
 ---
 
-## What is MongliPool?
+> [!WARNING]
+> Hackathon prototype on **Stellar testnet**. The ZK cryptography is real (Groth16/BN254 verified on-chain), but the circuit has not been externally audited and the trusted setup is local. Do not use with real funds. See [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
 
-MongliPool is a **privacy pool** on Stellar that breaks the public link between deposits and withdrawals using **Zero-Knowledge Proofs** (Groth16/BN254), while maintaining regulatory compliance through an **Authorized Set Provider (ASP)** and **selective audit via asymmetric view keys** (NaCl box / Curve25519).
+## 🎯 The problem
 
-> Think of it as a communal vault: you deposit through one door and withdraw through another. Nobody can tell both doors are yours — but an authorized auditor can verify everything is legitimate when required.
+On Stellar every payment is public. A DAO treasurer who pays 15 contributors each month exposes everyone's salary and the whole payroll structure. Mixers hide the trail but give up compliance entirely — the treasurer has to choose between privacy and accountability.
 
----
+## 💡 The solution: privacy and compliance together
 
-## Architecture
+MongliPool breaks the public link between a deposit and its withdrawal with a **zero-knowledge proof**, while an **Authorized Set Provider (ASP)** approves which deposits are legitimate and an **auditor view key** can reconstruct the full history when required.
 
+> Think of it as a communal vault: you deposit through one door and withdraw through another. Nobody can tell both doors are yours — but an authorized auditor can verify everything is legitimate.
+
+| Who sees what | Public | Auditor |
+|:--|:--:|:--:|
+| That deposits and withdrawals happened | ✅ | ✅ |
+| Which deposit maps to which withdrawal | — | ✅ |
+| Full pool history | — | ✅ |
+
+## ✨ The app
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/tour3.jpg" alt="Guided demo, step 2 of 8: deposit funds, your device generates a secret receipt" /><p align="center"><sub><b>Guided demo</b> in 8 steps, no wallet needed.</sub></p></td>
+<td width="50%"><img src="docs/img/compliance.jpg" alt="Private and compliant section: ZK proofs on Soroban, view-key audit, nullifier, ASP; who-sees-what table" /><p align="center"><sub><b>Private and compliant:</b> what the public and the auditor can see.</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/explorer.jpg" alt="Pool explorer listing anonymous commitments with total deposits and XLM TVL read from the contract" /><p align="center"><sub><b>Pool explorer:</b> every anonymous commitment registered in the contract.</sub></p></td>
+<td width="50%"><img src="docs/img/stats.jpg" alt="Pool metrics: TVL, total deposits, commitments and registered roots read from the testnet contract" /><p align="center"><sub><b>Pool metrics:</b> read directly from the testnet contract via RPC.</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/auditor.jpg" alt="Audit panel: paste the DAO private key to decrypt the pool history in the browser" /><p align="center"><sub><b>Audit panel:</b> the DAO view key decrypts the history locally in the browser.</sub></p></td>
+<td width="50%"><img src="docs/img/business.jpg" alt="Business model page: conceptual revenue streams and an honest comparison with traditional mixers" /><p align="center"><sub><b>Business model:</b> conceptual revenue streams and an honest comparison.</sub></p></td>
+</tr>
+</table>
+
+<div align="center">
+<img src="docs/img/tres.jpg" alt="Three phones: the hero, 'Choose how to sign' with a temporary testnet account or Freighter, and the pool metrics" width="100%" />
+<br/><sub>On a phone: home, <b>Choose how to sign</b> (temporary testnet account via Friendbot, or Freighter) and pool metrics.</sub>
+</div>
+
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+    U["Browser: secret and nullifier"] -->|Poseidon| CM["Commitment"]
+    CM -->|deposit 1-1000 XLM| PP["privacy_pool: Merkle tree depth 20"]
+    U -->|encrypted receipt| VK["View key: NaCl box"]
+    U -->|snarkjs WASM, about 30 s| PR["Groth16 proof"]
+    PR -->|withdraw to any address| PP
+    PP --> GV["groth16_verifier: BN254 pairing"]
+    PP --> AR["asp_registry: allowlist root"]
+    PP -->|nullifier| NS["Double-spend check"]
+    VK --> AU["Auditor panel"]
 ```
-┌──────────────────────────────────────────────────────────────┐
-│  BROWSER                                                      │
-│  secret + nullifierSecret ──► Poseidon hash ──► commitment    │
-│                            └──► snarkjs Groth16 WASM (~30s)  │
-│  receipt (local only) ◄── encrypted with DAO public key       │
-└──────────────────────┬───────────────────────────────────────┘
-                       │  Freighter wallet → Stellar Testnet
-          ┌────────────▼────────────┐
-          │  privacy_pool           │  Soroban / Rust
-          │  deposit(commitment)    │  Merkle tree (depth 20)
-          │  withdraw(zk_proof)     │  Poseidon hash on-chain
-          └───┬──────────┬──────────┘
-              │          │
-   ┌──────────▼──┐  ┌───▼─────────────┐
-   │ groth16      │  │ asp_registry    │
-   │ verifier     │  │ approve/deny    │
-   │ BN254 pairing│  │ allowlist       │
-   └──────────────┘  └─────────────────┘
-```
 
-**Flow:** Deposit → ZK proof generated in browser (21,781 constraints) → Proof verified on-chain with BN254 pairing → Funds sent to any address → Double-spend prevented by nullifier
+**Flow:** deposit → ZK proof generated in the browser (21,781 constraints) → proof verified on-chain with a BN254 pairing → funds sent to any address → double-spend prevented by the nullifier.
 
----
+### What's real vs. simplified
 
-## Demo Video
+| Feature | Status | Notes |
+|---------|--------|-------|
+| ZK proof (Groth16/BN254) | ✅ Real | Generated in browser, verified on-chain |
+| On-chain verification | ✅ Real | BN254 pairing in a Soroban contract |
+| Merkle tree (Poseidon) | ✅ Real | Depth 20, synced between frontend and contract |
+| Double-spend prevention | ✅ Real | Nullifier registered on-chain |
+| ASP compliance | ✅ Real | Contract validates the ASP root before ZK verification |
+| Asymmetric view key | ✅ Real | NaCl box (Curve25519), ephemeral keypair per deposit |
+| Variable amounts | ✅ Real | 1–1000 XLM per deposit |
+| Trusted setup | ⚠️ Local | Standard for ZK prototypes |
+| Root updates | ⚠️ Permissionless | Production: on-chain Merkle or trusted relayer |
+| Circuit audit | ⚠️ Pending | Required before mainnet |
 
-[![MongliPool Demo](https://img.youtube.com/vi/Me4MJGTcKgA/maxresdefault.jpg)](https://youtu.be/Me4MJGTcKgA)
+Full vulnerability assessment (12 items): [SECURITY_AUDIT.md](SECURITY_AUDIT.md) · proof serialization: [docs/PROOF_FORMAT.md](docs/PROOF_FORMAT.md) · roadmap: [FUTURE_IMPROVEMENTS.md](FUTURE_IMPROVEMENTS.md).
 
-**[▶ Watch the full demo on YouTube](https://youtu.be/Me4MJGTcKgA)** — Deposit, ZK proof generation, withdrawal, and auditor panel in action.
+## 🎤 Pitch deck
 
----
+<a href="https://presentacionde-monglipool.vercel.app"><img src="docs/img/deck.jpg" alt="MongliPool pitch deck cover: Merkle tree with the membership path highlighted" width="100%" /></a>
 
-## Live Demo
+The 10-slide pitch (problem, solution, tech, compliance, benchmark, live flow, roadmap) lives in its own repo: **[ALFA117/presentacionde-Monglipool](https://github.com/ALFA117/presentacionde-Monglipool)** · [open the deck](https://presentacionde-monglipool.vercel.app).
 
-**Frontend:** [mongli-pool.vercel.app](https://mongli-pool.vercel.app)
+## ⛓️ Contracts (Stellar testnet)
 
 | Contract | Testnet ID |
 |----------|-----------|
@@ -64,50 +120,25 @@ MongliPool is a **privacy pool** on Stellar that breaks the public link between 
 | ASP Registry | [`CCVH3IBN...QIHX`](https://stellar.expert/explorer/testnet/contract/CCVH3IBNL7TJHWTG4DC2F6ZPLHK4J2UZGUT3VCJRQGKCZTWXHTMOQIHX) |
 | Groth16 Verifier | [`CAXRVY3I...U5LZ`](https://stellar.expert/explorer/testnet/contract/CAXRVY3IUC2WEKOCHWVJBYMARKHCULKY77WL3E3UJIAGY3G6SHNFU5LZ) |
 
-### Try it yourself
-1. Install [Freighter](https://freighter.app) → connect to Testnet
-2. Get test XLM from [friendbot](https://friendbot.stellar.org)
-3. Open [mongli-pool.vercel.app](https://mongli-pool.vercel.app) → connect wallet
-4. Deposit any amount (1-1000 XLM) → save your receipt
-5. Withdraw → paste receipt → wait ~30s for ZK proof → confirm
-
----
-
-## Tech Stack
+## 🛠️ Stack
 
 | Layer | Technology |
 |-------|-----------|
-| ZK Circuit | Circom 2.1.6 — Groth16 / BN254, 21,781 constraints |
-| Proof Generation | snarkjs WASM (browser, ~30s single-thread) |
-| Smart Contracts | Soroban (Rust) — `soroban_sdk::crypto::bn254` native pairing |
-| View Key | NaCl box (Curve25519) — asymmetric, ephemeral keypair per deposit |
-| Hash Function | Poseidon — ZK-friendly, used in Merkle tree (depth 20) |
-| Frontend | React 18 + Vite + TypeScript + TailwindCSS + Three.js |
-| Wallet | Freighter via @creit.tech/stellar-wallets-kit |
-| Deploy | Vercel (frontend) + Stellar Testnet (contracts) |
+| ZK circuit | Circom 2.1.6 — Groth16 / BN254, 21,781 constraints |
+| Proof generation | snarkjs WASM (browser, ~30 s single-thread) |
+| Smart contracts | Soroban (Rust) — `soroban_sdk::crypto::bn254` native pairing |
+| View key | NaCl box (Curve25519, `tweetnacl`) — ephemeral keypair per deposit |
+| Hash | Poseidon (`poseidon-lite`) — Merkle tree depth 20 |
+| Frontend | React 18 · Vite · TypeScript · Tailwind CSS · ES/EN · light/dark |
+| Wallet | Freighter via `@creit.tech/stellar-wallets-kit`, or a temporary Friendbot account |
+| Deploy | Vercel (frontend) · Stellar testnet (contracts) |
 
----
+## 🚀 Try it / run it
 
-## What's Real vs. Simplified
+**In the browser:** open [mongli-pool.vercel.app](https://mongli-pool.vercel.app) → *Deposit* → use a temporary testnet account (or [Freighter](https://freighter.app) on testnet with XLM from [friendbot](https://friendbot.stellar.org)) → deposit 1–1000 XLM and **save your receipt** → *Withdraw* → paste the receipt → wait ~30 s for the proof → confirm.
 
-| Feature | Status | Notes |
-|---------|--------|-------|
-| ZK Proof (Groth16/BN254) | ✅ Real | Generated in browser, verified on-chain |
-| On-chain verification | ✅ Real | BN254 pairing in Soroban contract |
-| Merkle tree (Poseidon) | ✅ Real | Depth 20, synced between frontend and contract |
-| Double-spend prevention | ✅ Real | Nullifier registered on-chain |
-| ASP compliance | ✅ Real | Contract validates ASP root before ZK verification |
-| Asymmetric view key | ✅ Real | NaCl box (Curve25519), ephemeral keypair per deposit |
-| Variable amounts | ✅ Real | 1-1000 XLM per deposit |
-| Trusted setup | ⚠️ Local | Standard for ZK prototypes (Tornado Cash, Zcash started the same way) |
-| Root updates | ⚠️ Permissionless | Production: on-chain Merkle or trusted relayer |
-| Circuit audit | ⚠️ Pending | Required before mainnet deployment |
-
-Full security analysis: [SECURITY_AUDIT.md](SECURITY_AUDIT.md)
-
----
-
-## Local Development
+<details>
+<summary><b>Local development</b></summary>
 
 ```bash
 git clone https://github.com/ALFA117/MongliPool
@@ -117,54 +148,39 @@ cd MongliPool
 cd frontend && npm install && npm run dev
 
 # Contracts
-cargo test                                        # 18/18 tests
+cargo test                                        # 18 tests
 cargo build --target wasm32v1-none --release      # 3 WASM contracts
 
 # Circuit (only if modifying withdraw.circom)
 cd circuits && circom withdraw.circom --r1cs --wasm --sym
 ```
 
----
+</details>
 
-## Security
+Frontend design notes: [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md).
 
-See [SECURITY_AUDIT.md](SECURITY_AUDIT.md) for the full vulnerability assessment (12 items documented, from trusted setup to infrastructure).
+## 🙏 Credits
 
----
+Built by **ALFA / Mongli DAO** for **Stellar Hacks: ZK** (2025).
 
-## Credits
-
-Built by **- A L F A -** / **Mongli DAO** for **Stellar Hacks: ZK**.
-
-Inspired by [Privacy Pools](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4563364) (Buterin et al., 2023) — the idea of combining privacy with ASP compliance comes directly from that paper.
+Inspired by [Privacy Pools](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4563364) (Buterin et al., 2023) — combining privacy with ASP compliance comes directly from that paper.
 
 - [Stellar Foundation](https://stellar.org) — Soroban SDK with native BN254 pairing
 - [iden3](https://iden3.io) — Circom and snarkjs
-- [PSE](https://pse.dev) — Privacy pool design references
+- [PSE](https://pse.dev) — privacy pool design references
+
+## 📄 License
+
+[MIT](LICENSE)
 
 ---
 
-**[@ALFA_EDG_](https://instagram.com/ALFA_EDG_)** · [GitHub](https://github.com/ALFA117/MongliPool) · [Live Demo](https://mongli-pool.vercel.app)
+<div align="center">
 
-## FIX_NOTES — frontend (rediseño /diseno, 2026-10-11)
+<img src="frontend/public/logo.svg" alt="" width="48" />
 
-- **Sin fondo en celular y con `blur` animado**: `AnimatedBg` devolvía `null` en pantallas de menos de 768 px, y en escritorio animaba cuatro manchas con `blur(100–140px)`, que es caro. Además, el `bg-pool-bg` opaco del contenedor raíz lo tapaba. Se reescribió (ver DESIGN_NOTES) y el raíz ya no pinta fondo.
-- **Solo había modo oscuro**: la paleta `pool-*` de Tailwind eran hex. Ahora son tokens RGB en `src/index.css`, con modo claro, y los 60+ `bg-white/[…]` y `border-white/[…]` de los componentes pasaron a `ink`, que es blanco en noche y azul tinta en día, para que los velos y bordes no desaparezcan en claro. Botón luna/sol en el navbar, con un script que lo aplica antes del primer pintado.
-- **Textos de 9–11 px**: el selector ES/EN, las etiquetas "Paso 01…", el banner MVP y "100 XLM" subieron a 12 px.
-- **Áreas táctiles**: el selector de idioma pasó a 88×44, y el menú móvil y los botones de cerrar de Onboarding y la demo guiada de 16–40 px a 44 px, con `aria-label`. Los dos modales tienen `role="dialog"`.
-- **Red sin decir**: el badge del hero decía "Verificado en Stellar" y ahora dice "Verificado en Stellar testnet".
-- **SEO**: el título era solo "MongliPool" y no había Open Graph ni tarjeta de X. Se agregaron título descriptivo, canonical, OG y X con `og.png` (captura real), `theme-color`, `robots.txt`, `sitemap.xml`, manifest y `apple-touch-icon.png`.
+**Privacy for contributors. Transparency for the council.**
 
-## DESIGN_NOTES — frontend
+[Live demo](https://mongli-pool.vercel.app) · [Pitch deck](https://presentacionde-monglipool.vercel.app) · [Video](https://youtu.be/Me4MJGTcKgA)
 
-- **Fondo 3D: el dado sacó la receta 4 (túnel warp de anillos).** Se adaptó como un **túnel mezclador**: hexágonos verdes y azules vienen hacia la cámara girando, y por el centro viajan "depósitos" (puntos verdes) que, al cruzar la mitad del túnel, giran, se dispersan, se vuelven azules y se desvanecen. Entran por una puerta y nadie puede seguirlos hasta la otra, que es justo lo que hace el pool. El centro del túnel sigue al puntero y el scroll lo sube. Capas: aurora (CSS), anillos y depósitos (canvas), viñeta para el texto.
-- Es completo en `/` y tranquilo en las pantallas de trabajo (más lento, la mitad de depósitos, menos opacidad). En celular hay 14 anillos en lugar de 24 y la mitad de puntos, DPR ≤ 2, pausa con la pestaña oculta, un solo cuadro quieto con `prefers-reduced-motion`, y se atenúa en modo claro. `src/components/AnimatedBg.tsx`.
-- **Modo claro "agua de alberca"** (`#F0F6F8`), con el verde y el azul oscurecidos (`#008062`, `#0052CC`) para que se lean como texto.
-
-### Checklist de 2 minutos en el celular
-
-1. Abre la portada: detrás del hero se ve el túnel de hexágonos y los puntos que se dispersan, sin scroll horizontal.
-2. El badge dice "Verificado en Stellar testnet".
-3. ☰ → toca la luna: todo cambia a claro; las tarjetas siguen teniendo borde.
-4. Entra a Depositar: el túnel se calma.
-5. En la primera visita, la ✕ del modal de bienvenida se toca sin fallar.
+</div>
