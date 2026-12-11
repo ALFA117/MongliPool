@@ -136,41 +136,40 @@ export default function Deposit() {
   const stepIndex = ["connect", "amount", "generating", "confirm", "done"].indexOf(step);
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-20 animate-fade-in">
-      <div className="mb-8">
-        <span className="eyebrow">{lang === "es" ? "Paso 1 de 2 · entrada al pool" : "Step 1 of 2 · pool entry"}</span>
-        <h1 className="text-4xl md:text-5xl leading-tight mt-3 mb-3">{t("deposit", "title")}</h1>
-        <p className="text-pool-text-dim text-[17px] leading-relaxed max-w-xl">{t("deposit", "subtitle")}</p>
+    <div className="max-w-xl mx-auto px-5 py-20 animate-fade-in">
+      <div className="mb-10">
+        <h1 className="text-4xl font-bold mb-3 tracking-tight">{t("deposit", "title")}</h1>
+        <p className="text-pool-text-dim text-[15px] leading-relaxed">{t("deposit", "subtitle")}</p>
       </div>
 
       {/* Progress stepper */}
-      <ol className="grid grid-cols-3 border border-pool-border rounded-md overflow-hidden mb-8 text-[13px] font-mono" aria-label={lang === "es" ? "Progreso" : "Progress"}>
-        {[
-          { label: lang === "es" ? "Monto" : "Amount", idx: 1 },
-          { label: lang === "es" ? "Firmas" : "Signing", idx: 2 },
-          { label: lang === "es" ? "Recibo" : "Receipt", idx: 4 },
-        ].map(({ label, idx }, i) => {
-          const done = stepIndex > idx;
-          const current = stepIndex === idx || (idx === 2 && stepIndex === 3);
-          return (
-            <li
-              key={label}
-              aria-current={current ? "step" : undefined}
-              className={`flex items-center gap-2 px-3 py-3 min-w-0 ${i > 0 ? "border-l border-pool-border" : ""} ${
-                current ? "bg-pool-text text-pool-bg" : done ? "text-pool-green" : "text-pool-muted"
+      <div className="flex items-center gap-1 mb-10">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} className="flex items-center gap-1 flex-1">
+            <div
+              className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 flex-shrink-0 ${
+                stepIndex === i
+                  ? "bg-gradient-to-br from-pool-green to-pool-violet text-white shadow-violet animate-glow"
+                  : stepIndex > i
+                  ? "bg-pool-green text-white shadow-green"
+                  : "bg-ink/[0.04] text-pool-muted border border-ink/[0.08]"
               }`}
             >
-              <span className={`w-5 h-5 flex-shrink-0 rounded-sm border flex items-center justify-center text-[11px] ${current ? "border-pool-bg" : done ? "border-pool-green" : "border-pool-border"}`}>
-                {done ? <CheckCircle size={12} /> : i + 1}
-              </span>
-              <span className="truncate">{label}</span>
-            </li>
-          );
-        })}
-      </ol>
+              {stepIndex > i ? <CheckCircle size={14} /> : i + 1}
+            </div>
+            {i < 4 && (
+              <div className={`flex-1 h-[2px] rounded-full transition-all duration-500 ${
+                stepIndex > i
+                  ? "bg-gradient-to-r from-pool-green to-pool-green-light"
+                  : "bg-ink/[0.06]"
+              }`} />
+            )}
+          </div>
+        ))}
+      </div>
 
       {error && (
-        <div role="alert" className="mb-6 p-4 bg-red-500/10 border border-red-500/30 border-l-4 border-l-red-500 rounded-md problem-label text-[15px] flex items-start gap-3">
+        <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm flex items-start gap-3">
           <AlertTriangle size={18} className="flex-shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
@@ -178,17 +177,16 @@ export default function Deposit() {
 
       {/* Choose amount + confirm */}
       {step === "amount" && (
-        <div className="panel p-5 sm:p-7 animate-slide-up">
-          <h2 className="font-sans text-xl font-semibold tracking-normal mb-5">{t("deposit", "confirmTitle")}</h2>
+        <div className="bg-ink/[0.03] backdrop-blur-sm border border-ink/[0.06] rounded-2xl p-7 animate-slide-up">
+          <h2 className="text-xl font-semibold mb-5">{t("deposit", "confirmTitle")}</h2>
 
           {/* Amount input */}
           <div className="mb-4">
-            <label htmlFor="dep-amount" className="block text-[15px] font-medium text-pool-text mb-2">
+            <label className="block text-sm font-medium text-pool-text-dim mb-2">
               {lang === "es" ? "Monto a depositar" : "Amount to deposit"}
             </label>
             <div className="relative">
               <input
-                id="dep-amount"
                 type="number"
                 inputMode="decimal"
                 autoComplete="off"
@@ -197,41 +195,40 @@ export default function Deposit() {
                 step="1"
                 value={amountXLM}
                 onChange={(e) => setAmountXLM(e.target.value)}
-                className="input-field pr-16 text-xl font-medium tabular-nums"
+                className="input-field pr-16 text-lg font-bold"
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-pool-muted font-mono text-sm">XLM</span>
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-pool-text-dim font-medium text-sm">XLM</span>
             </div>
             <div className="flex items-center justify-between mt-1.5">
-              <p className="text-[13px] font-mono text-pool-muted">
+              <p className="text-xs text-pool-muted">
                 {lang === "es" ? `Mín ${MIN_XLM} — Máx ${MAX_XLM} XLM` : `Min ${MIN_XLM} — Max ${MAX_XLM} XLM`}
               </p>
               {walletBalance !== null && (
-                <p className="text-[13px] font-mono text-pool-text-dim">
+                <p className="text-xs text-pool-text-dim">
                   {lang === "es" ? "Disponible:" : "Available:"}{" "}
-                  <span className={parseFloat(amountXLM) > walletBalance ? "problem-label" : "text-pool-green"}>
+                  <span className={parseFloat(amountXLM) > walletBalance ? "text-red-400" : "text-pool-green"}>
                     {walletBalance.toFixed(1)} XLM
                   </span>
                 </p>
               )}
             </div>
             {walletBalance !== null && parseFloat(amountXLM) > walletBalance && (
-              <p className="text-xs problem-label mt-1">
+              <p className="text-xs text-red-400 mt-1">
                 {lang === "es" ? "Saldo insuficiente" : "Insufficient balance"}
               </p>
             )}
           </div>
 
           {/* Suggested amounts */}
-          <div className="grid grid-cols-3 gap-2 mb-6">
+          <div className="flex gap-2 mb-5">
             {SUGGESTED.map((v) => (
               <button
                 key={v}
                 onClick={() => setAmountXLM(String(v))}
-                aria-pressed={amountXLM === String(v)}
-                className={`min-h-[44px] rounded-md font-mono text-[14px] transition-colors cursor-pointer border ${
+                className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all cursor-pointer ${
                   amountXLM === String(v)
-                    ? "bg-pool-text text-pool-bg border-pool-text"
-                    : "bg-pool-bg border-pool-border text-pool-text-dim hover:border-pool-text/40"
+                    ? "bg-pool-violet/20 border border-pool-violet/40 text-pool-violet-light"
+                    : "bg-ink/[0.03] border border-ink/[0.06] text-pool-text-dim hover:border-pool-violet/20"
                 }`}
               >
                 {v} XLM
@@ -239,29 +236,29 @@ export default function Deposit() {
             ))}
           </div>
 
-          <div className="border-y border-pool-border py-3 mb-5">
+          <div className="bg-ink/[0.03] rounded-xl p-4 mb-5 border border-ink/[0.06]">
             <div className="flex justify-between items-center">
-              <span className="text-pool-text-dim text-[15px]">{t("deposit", "from")}</span>
-              <span className="font-mono text-[14px] text-pool-text">
+              <span className="text-pool-text-dim text-sm">{t("deposit", "from")}</span>
+              <span className="font-mono text-xs text-pool-text-dim">
                 {address?.slice(0, 6)}...{address?.slice(-4)}
               </span>
             </div>
           </div>
-          <div className="border-l-2 border-pool-violet bg-pool-violet/[0.06] rounded-r-md p-4 mb-4">
-            <p className="text-[15px] text-pool-text-dim leading-relaxed">
+          <div className="bg-pool-violet/5 border border-pool-violet/20 rounded-xl p-4 mb-4">
+            <p className="text-sm text-pool-text-dim">
               <strong className="text-pool-violet-light">{t("deposit", "important")}</strong>{" "}
               {t("deposit", "importantDesc")}
             </p>
           </div>
-          <div className="flex items-start gap-3 mb-6 px-1">
-            <Info size={16} className="text-pool-violet-light flex-shrink-0 mt-1" />
-            <p className="text-[14px] text-pool-text-dim leading-relaxed">
+          <div className="bg-ink/[0.03] border border-ink/[0.06] rounded-xl p-4 mb-6 flex items-start gap-3">
+            <Info size={16} className="text-pool-violet-light flex-shrink-0 mt-0.5" />
+            <p className="text-xs text-pool-text-dim leading-relaxed">
               {lang === "es"
                 ? "Verás 3 confirmaciones en tu wallet — esto es normal: 1) depositar tus fondos, 2) sincronizar el árbol de privacidad, 3) registrar en la lista de cumplimiento. No cierres esta ventana."
                 : "You'll see 3 wallet confirmations — this is normal: 1) deposit your funds, 2) sync the privacy tree, 3) register in the compliance list. Don't close this window."}
             </p>
           </div>
-          <button onClick={handleDeposit} disabled={loading} className="btn-primary w-full gap-2 text-base">
+          <button onClick={handleDeposit} disabled={loading} className="btn-primary w-full inline-flex items-center justify-center gap-2">
             <ArrowDownToLine size={18} />
             {lang === "es" ? `Depositar ${amountXLM} XLM` : `Deposit ${amountXLM} XLM`}
           </button>
@@ -270,13 +267,13 @@ export default function Deposit() {
 
       {/* Generating */}
       {step === "generating" && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4" role="dialog" aria-live="polite">
-          <div className="panel bg-pool-bg p-7 max-w-sm w-full text-center">
-            <div className="w-12 h-12 border-[3px] border-pool-border border-t-pool-green rounded-full animate-spin mx-auto mb-5" />
-            <h2 className="font-sans text-xl font-semibold tracking-normal mb-2">{t("deposit", "generating")}</h2>
-            <p className="text-pool-text-dim text-[15px] mb-5">{t("deposit", "generatingDesc")}</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md">
+          <div className="bg-pool-bg border border-pool-green/30 rounded-2xl p-8 max-w-sm w-full mx-4 text-center shadow-[0_0_60px_rgba(5,213,161,0.15)]">
+            <div className="w-16 h-16 border-4 border-pool-green border-t-transparent rounded-full animate-spin mx-auto mb-5" />
+            <h2 className="text-xl font-semibold mb-2">{t("deposit", "generating")}</h2>
+            <p className="text-pool-text-dim text-sm mb-4">{t("deposit", "generatingDesc")}</p>
             {depositPhase && (
-              <div className="inline-flex items-center gap-2 border border-pool-green/40 rounded px-3 py-1.5 font-mono text-[13px] text-pool-green">
+              <div className="inline-flex items-center gap-2 bg-pool-green/10 border border-pool-green/20 rounded-full px-4 py-1.5 text-xs font-medium text-pool-green">
                 {depositPhase === "1/3" && (lang === "es" ? "Firma 1 de 3: depositando fondos..." : "Signature 1 of 3: depositing funds...")}
                 {depositPhase === "2/3" && (lang === "es" ? "Firma 2 de 3: sincronizando árbol..." : "Signature 2 of 3: syncing tree...")}
                 {depositPhase === "3/3" && (lang === "es" ? "Firma 3 de 3: registrando en ASP..." : "Signature 3 of 3: registering in ASP...")}
@@ -289,22 +286,22 @@ export default function Deposit() {
       {/* Done */}
       {step === "done" && receipt && (
         <div ref={receiptRef} className="animate-slide-up space-y-4">
-          <div className="panel border-t-4 border-t-pool-green py-6 px-5 sm:px-6 flex items-start gap-4">
-            <CheckCircle size={28} className="text-pool-green flex-shrink-0" />
-            <div>
-            <h2 className="font-sans text-xl font-semibold tracking-normal mb-1">{t("deposit", "successTitle")}</h2>
-            <p className="text-pool-text-dim text-[15px]">{t("deposit", "successDesc")}</p>
+          <div className="bg-pool-green/5 border border-pool-green/20 rounded-2xl text-center py-7 px-6">
+            <div className="w-14 h-14 rounded-full bg-pool-green/20 flex items-center justify-center mx-auto mb-4">
+              <CheckCircle size={28} className="text-pool-green" />
             </div>
+            <h2 className="text-xl font-semibold text-pool-green mb-1">{t("deposit", "successTitle")}</h2>
+            <p className="text-pool-text-dim text-sm">{t("deposit", "successDesc")}</p>
           </div>
 
-          <div className="panel p-5 sm:p-6">
-            <h3 className="font-semibold mb-2 text-pool-text">{t("deposit", "receiptTitle")}</h3>
-            <p className="text-pool-text-dim text-[15px] mb-3">{t("deposit", "receiptDesc")}</p>
-            <div className="bg-pool-bg rounded-md p-3 font-mono text-[13px] text-pool-text break-all mb-4 max-h-32 overflow-auto border border-pool-border">
+          <div className="bg-ink/[0.03] backdrop-blur-sm border border-ink/[0.06] rounded-2xl p-6">
+            <h3 className="font-semibold mb-2 text-pool-violet-light">{t("deposit", "receiptTitle")}</h3>
+            <p className="text-pool-text-dim text-xs mb-3">{t("deposit", "receiptDesc")}</p>
+            <div className="bg-black/30 rounded-lg p-3 font-mono text-xs text-pool-text-dim break-all mb-4 max-h-32 overflow-auto border border-ink/5">
               {receipt}
             </div>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button onClick={downloadReceipt} className="btn-primary flex-1 text-[15px] gap-2">
+            <div className="flex gap-3">
+              <button onClick={downloadReceipt} className="btn-primary flex-1 text-sm py-2.5 inline-flex items-center justify-center gap-2">
                 <Download size={16} />
                 {t("deposit", "download")}
               </button>
@@ -313,7 +310,7 @@ export default function Deposit() {
                   navigator.clipboard.writeText(receipt);
                   toast.show(lang === "es" ? "Recibo copiado al portapapeles" : "Receipt copied to clipboard");
                 }}
-                className="btn-secondary flex-1 text-[15px] gap-2"
+                className="btn-secondary flex-1 text-sm py-2.5 inline-flex items-center justify-center gap-2"
               >
                 <Copy size={16} />
                 {t("deposit", "copy")}
@@ -326,30 +323,30 @@ export default function Deposit() {
               href={`https://stellar.expert/explorer/testnet/tx/${txHash}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary w-full text-[15px] gap-2"
+              className="btn-secondary w-full text-sm py-2.5 inline-flex items-center justify-center gap-2"
             >
               <ExternalLink size={14} />
               {lang === "es" ? "Ver transacción en Stellar Expert" : "View transaction on Stellar Expert"}
             </a>
           )}
 
-          <div className="flex items-start gap-2.5 px-1">
-            <Info size={15} className="text-pool-text-dim flex-shrink-0 mt-1" />
-            <p className="text-[14px] text-pool-text-dim">
+          <div className="bg-ink/[0.03] border border-ink/[0.06] rounded-xl p-3 flex items-start gap-2.5">
+            <Info size={14} className="text-pool-text-dim flex-shrink-0 mt-0.5" />
+            <p className="text-xs text-pool-text-dim">
               {lang === "es"
                 ? "Tu recibo también se guardó temporalmente en este navegador. Pero descárgalo o cópialo — el almacenamiento del navegador no es permanente."
                 : "Your receipt was also saved temporarily in this browser. But download or copy it — browser storage is not permanent."}
             </p>
           </div>
 
-          <div className="bg-amber-500/10 border border-amber-500/30 border-l-4 border-l-amber-500 rounded-md p-4 flex items-start gap-3">
-            <AlertTriangle size={16} className="warn-text flex-shrink-0 mt-0.5" />
-            <p className="warn-text text-[14px]">{t("deposit", "warning")}</p>
+          <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 flex items-start gap-3">
+            <AlertTriangle size={16} className="text-amber-400 flex-shrink-0 mt-0.5" />
+            <p className="text-amber-300 text-xs">{t("deposit", "warning")}</p>
           </div>
 
           <button
             onClick={() => { setStep("amount"); setReceipt(null); setTxHash(null); setError(null); setDepositPhase(""); }}
-            className="btn-secondary w-full text-[15px] gap-2"
+            className="btn-secondary w-full text-sm py-2.5 inline-flex items-center justify-center gap-2"
           >
             <RotateCcw size={14} />
             {lang === "es" ? "Hacer otro depósito" : "Make another deposit"}
@@ -359,20 +356,20 @@ export default function Deposit() {
 
       {/* Saved receipts */}
       {savedReceipts.length > 0 && step === "amount" && (
-        <div className="mt-10 border border-pool-border rounded-lg p-5">
+        <div className="mt-10 glass-panel p-5">
           <div className="flex items-center gap-2 mb-3">
             <History size={16} className="text-pool-text-dim" />
-            <h3 className="text-[15px] font-semibold text-pool-text">
+            <h3 className="text-sm font-semibold text-pool-text-dim">
               {lang === "es" ? `${savedReceipts.length} recibo(s) guardado(s)` : `${savedReceipts.length} saved receipt(s)`}
             </h3>
           </div>
           <div className="space-y-2">
             {savedReceipts.slice(0, 3).map((r, i) => (
-              <div key={i} className="flex items-center justify-between gap-3 border-t border-pool-border pt-2">
+              <div key={i} className="flex items-center justify-between gap-3 bg-ink/[0.03] rounded-lg px-3 py-2">
                 <span className="font-mono text-xs text-pool-text-dim truncate flex-1">{r.substring(0, 40)}...</span>
                 <button
                   onClick={() => { navigator.clipboard.writeText(r); toast.show(lang === "es" ? "Recibo copiado" : "Receipt copied"); }}
-                  className="text-pool-green text-[14px] min-h-[44px] px-2 flex items-center gap-1.5 cursor-pointer flex-shrink-0 hover:underline"
+                  className="text-pool-green hover:text-pool-green-light text-xs flex items-center gap-1 cursor-pointer flex-shrink-0"
                 >
                   <Copy size={12} />
                   {lang === "es" ? "Copiar" : "Copy"}
