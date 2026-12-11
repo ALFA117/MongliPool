@@ -4,17 +4,20 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
-function StaticFallback({ fullscreen }: { fullscreen?: boolean }) {
+function StaticFallback({ fullscreen, className = "" }: { fullscreen?: boolean; className?: string }) {
+  // `relative` y `absolute` juntos dejaban ganar a `relative`: en el hero del
+  // celular la figura quedaba como columna de 56 px a la izquierda, cortada, y
+  // empujaba el texto fuera del centro. En pantalla completa va detrás del hero.
   return (
     <div
-      className={`relative overflow-hidden flex items-center justify-center ${
-        fullscreen ? "absolute inset-0" : "w-full h-full rounded-2xl"
-      }`}
+      className={`overflow-hidden flex items-center justify-center ${
+        fullscreen ? "absolute inset-0 pointer-events-none" : "relative w-full h-full rounded-2xl"
+      } ${className}`}
       style={{ background: "radial-gradient(ellipse at center, rgb(var(--pool-green) / 0.08) 0%, rgb(var(--pool-bg)) 70%)" }}
       role="img"
       aria-label="Privacy visualization"
     >
-      <div className="absolute w-52 h-52 rounded-full border border-pool-violet/10 animate-pulse" />
+      <div className="absolute w-52 h-52 rounded-full border border-pool-violet/10 motion-safe:animate-pulse" />
       <div className="absolute w-36 h-36 rounded-full border border-pool-violet/20" />
       <div className="absolute w-20 h-20 rounded-full border border-pool-violet/40 shadow-violet" />
       <div className="relative z-10 w-14 h-14 rounded-full bg-gradient-to-br from-pool-violet to-pool-violet-dim shadow-violet flex items-center justify-center">
@@ -38,11 +41,14 @@ interface Props { className?: string; fullscreen?: boolean; }
 
 export default function PrivacyVisualizer3D({ className = "", fullscreen = false }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isMobile] = useState(() => window.innerWidth < 768);
+  // Celular o movimiento reducido: figura estática (antes, con movimiento
+  // reducido en escritorio, el panel de "Privado y Regulado" quedaba vacío).
+  const [isStatic] = useState(
+    () => window.innerWidth < 768 || window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
-    if (isMobile) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isStatic) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -202,12 +208,32 @@ export default function PrivacyVisualizer3D({ className = "", fullscreen = false
     const onScroll = () => { scrollY = window.scrollY; };
     if (fullscreen) window.addEventListener("scroll", onScroll, { passive: true });
 
-    // Animation
-    let frameId: number;
+    // Animation — se pausa fuera de pantalla y con la pestaña oculta
+    let frameId = 0;
+    let running = false;
+    let onScreen = true;
     let t = 0;
     let camAngle = 0;
 
-    const animate = () => {
+    const start = () => {
+      if (running || !onScreen || document.hidden) return;
+      running = true;
+      frameId = requestAnimationFrame(animate);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frameId);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start(); else stop();
+    });
+    io.observe(container);
+    const onVisibility = () => { if (document.hidden) stop(); else start(); };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    function animate() {
+      if (!running) return;
       frameId = requestAnimationFrame(animate);
       t += 0.016;
 
@@ -251,11 +277,13 @@ export default function PrivacyVisualizer3D({ className = "", fullscreen = false
       pGeo.attributes.position.needsUpdate = true;
 
       composer.render();
-    };
-    animate();
+    }
+    start();
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stop();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
       if (fullscreen) window.removeEventListener("scroll", onScroll);
       sphereGeo.dispose(); sphereMat.dispose();
@@ -268,9 +296,9 @@ export default function PrivacyVisualizer3D({ className = "", fullscreen = false
       renderer.dispose();
       if (container.contains(renderer.domElement)) container.removeChild(renderer.domElement);
     };
-  }, [isMobile, fullscreen]);
+  }, [isStatic, fullscreen]);
 
-  if (isMobile) return <StaticFallback fullscreen={fullscreen} />;
+  if (isStatic) return <StaticFallback fullscreen={fullscreen} className={className} />;
 
   return (
     <div
