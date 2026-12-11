@@ -201,7 +201,6 @@ export async function getDepositEvents(): Promise<
   const latestLedger = (await server.getLatestLedger()).sequence;
 
   // Try progressively wider ranges — RPC retention varies on testnet
-  let events = { events: [] as typeof rawEvents };
   type EventType = Awaited<ReturnType<typeof server.getEvents>>;
   let rawEvents: EventType["events"] = [];
 

@@ -33,7 +33,7 @@ export default function Home({ onStartTour }: { onStartTour?: () => void }) {
             </span>
           </h1>
 
-          <p className="text-pool-text-dim text-sm md:text-lg max-w-xl mx-auto mb-6 md:mb-12 leading-relaxed">
+          <p className="hero-halo text-pool-text-dim text-sm md:text-lg max-w-xl mx-auto mb-6 md:mb-12 leading-relaxed">
             {t("home", "heroSub")}
           </p>
 

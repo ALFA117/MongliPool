@@ -385,3 +385,14 @@ body { isolation: isolate; }
   inset: 0;
   background: radial-gradient(ellipse 65% 55% at 50% 42%, rgb(var(--pool-bg) / 0.55), transparent 75%);
 }
+
+/* Halo del color de fondo alrededor del texto del hero: sobre el fondo liso no
+   se ve, pero oscurece (o aclara, en tema claro) los brillos del globo que
+   pasan justo detrás de las letras, para mantener el contraste AA. */
+.hero-halo {
+  text-shadow:
+    0 0 1px rgb(var(--pool-bg)),
+    0 0 2px rgb(var(--pool-bg)),
+    0 0 6px rgb(var(--pool-bg)),
+    0 0 14px rgb(var(--pool-bg) / 0.8);
+}

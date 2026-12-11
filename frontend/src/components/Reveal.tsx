@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useScrollReveal } from "../lib/useScrollReveal";
 
 const isMobile = typeof window !== "undefined" && window.innerWidth < 768;

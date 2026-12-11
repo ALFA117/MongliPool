@@ -31,7 +31,7 @@ export default function App() {
   return (
     <div className="min-h-screen min-h-[100dvh] text-pool-text flex flex-col">
       <AnimatedBg />
-      <Navbar onStartTour={() => setShowTour(true)} />
+      <Navbar />
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home onStartTour={() => setShowTour(true)} />} />

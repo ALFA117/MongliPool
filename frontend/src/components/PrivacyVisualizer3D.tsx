@@ -224,8 +224,9 @@ export default function PrivacyVisualizer3D({ className = "", fullscreen = false
       running = false;
       cancelAnimationFrame(frameId);
     };
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
+    // Con el hilo ocupado pueden llegar varias entradas juntas: la última es la vigente.
+    const io = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
       if (onScreen) start(); else stop();
     });
     io.observe(container);
@@ -303,7 +304,7 @@ export default function PrivacyVisualizer3D({ className = "", fullscreen = false
   return (
     <div
       ref={containerRef}
-      className={`${fullscreen ? "absolute inset-0" : "relative w-full h-full rounded-2xl"} overflow-hidden ${className}`}
+      className={`${fullscreen ? "absolute inset-0 pointer-events-none" : "relative w-full h-full rounded-2xl"} overflow-hidden ${className}`}
       role="img"
       aria-label="Privacy visualization: transactions disappear into a cryptographic sphere"
     />
