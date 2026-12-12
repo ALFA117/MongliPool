@@ -23,7 +23,7 @@
 
 <br/>
 
-<img src="docs/img/hero.jpg" alt="MongliPool on a laptop and a phone: 'Your money, your secret' hero with the deposit-to-exit flow illustration" width="100%" />
+<img src="docs/img/hero.jpg" alt="MongliPool on a laptop and a phone: 'Your money, your secret' hero over the animated 3D background" width="100%" />
 
 **[▶ Try the app](https://mongli-pool.vercel.app)** · **[Guided demo (no wallet)](https://mongli-pool.vercel.app)** · **[Pitch deck](https://presentacionde-monglipool.vercel.app)** · **[How it works](#-how-it-works)** · **[Contracts](#-contracts-stellar-testnet)**
 
@@ -54,8 +54,8 @@ MongliPool breaks the public link between a deposit and its withdrawal with a **
 
 <table>
 <tr>
-<td width="50%"><img src="docs/img/tour3.jpg" alt="Guided demo, step 2 of 8: deposit funds, your device generates a secret receipt" /><p align="center"><sub><b>Guided demo</b> in 8 steps, no wallet needed.</sub></p></td>
-<td width="50%"><img src="docs/img/compliance.jpg" alt="Private and compliant section: ZK proofs on Soroban, view-key audit, nullifier, ASP; who-sees-what table" /><p align="center"><sub><b>Private and compliant:</b> what the public and the auditor can see.</sub></p></td>
+<td width="50%"><img src="docs/img/tour3.jpg" alt="Guided demo, step 3 of 8 ('2. Deposit funds'): your device generates a secret receipt" /><p align="center"><sub><b>Guided demo</b> in 8 steps, no wallet needed.</sub></p></td>
+<td width="50%"><img src="docs/img/compliance.jpg" alt="Private and compliant section: ZK proofs on Soroban, view-key audit, nullifier, ASP; 3D privacy visualization" /><p align="center"><sub><b>Private and compliant:</b> the ASP approves deposits and only the auditor's view key sees the details.</sub></p></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/img/explorer.jpg" alt="Pool explorer listing anonymous commitments with total deposits and XLM TVL read from the contract" /><p align="center"><sub><b>Pool explorer:</b> every anonymous commitment registered in the contract.</sub></p></td>
@@ -68,8 +68,8 @@ MongliPool breaks the public link between a deposit and its withdrawal with a **
 </table>
 
 <div align="center">
-<img src="docs/img/tres.jpg" alt="Three phones: the hero, 'Choose how to sign' with a temporary testnet account or Freighter, and the pool metrics" width="100%" />
-<br/><sub>On a phone: home, <b>Choose how to sign</b> (temporary testnet account via Friendbot, or Freighter) and pool metrics.</sub>
+<img src="docs/img/tres.jpg" alt="Three phones: the hero, 'Connect your wallet first' with Freighter or a temporary testnet account, and the pool metrics" width="100%" />
+<br/><sub>On a phone: home, <b>Connect your wallet first</b> (Freighter, or a temporary testnet account via Friendbot) and pool metrics.</sub>
 </div>
 
 ## 🧠 How it works
@@ -108,7 +108,7 @@ Full vulnerability assessment (12 items): [SECURITY_AUDIT.md](SECURITY_AUDIT.md)
 
 ## 🎤 Pitch deck
 
-<a href="https://presentacionde-monglipool.vercel.app"><img src="docs/img/deck.jpg" alt="MongliPool pitch deck cover: Merkle tree with the membership path highlighted" width="100%" /></a>
+<a href="https://presentacionde-monglipool.vercel.app"><img src="docs/img/deck.jpg" alt="MongliPool pitch deck cover on a laptop and a phone: logo, tagline and Groth16 / Stellar Testnet tags" width="100%" /></a>
 
 The 10-slide pitch (problem, solution, tech, compliance, benchmark, live flow, roadmap) lives in its own repo: **[ALFA117/presentacionde-Monglipool](https://github.com/ALFA117/presentacionde-Monglipool)** · [open the deck](https://presentacionde-monglipool.vercel.app).
 
